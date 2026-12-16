@@ -158,11 +158,37 @@ def test_zero_key_storage_security():
     print("[PASS] 4. Zero-key-storage security scan passed (no localStorage/sessionStorage/cookie writes).")
 
 
+def test_anti_ai_copy_and_zero_emoji():
+    ui_files = [
+        "index.html",
+        "app.js",
+        "lib/brag_card.js",
+        "data/projects.js",
+        "data/affiliate_config.js",
+    ]
+    banned_phrases = [
+        "搞钱", "印钞机", "神作", "绝对标杆", "霸主", "常年霸榜",
+        "现象级", "深受喜爱", "点亮皇冠", "抢早鸟", "防僵尸", "活水",
+        "创世打样", "只认账单不听故事", "防 P 图造假", "装X", "闷声发大财",
+        "人手一个", "独角兽", "Zero Fake Screenshots", "Brag Card",
+        "Times-Square", "powerhouse",
+    ]
+    emoji_re = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+    for rel in ui_files:
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        m = emoji_re.search(text)
+        assert not m, f"Found colored emoji {repr(m.group(0))} in {rel}"
+        for phrase in banned_phrases:
+            assert phrase not in text, f"Found banned AI-slop phrase '{phrase}' in {rel}"
+    print("[PASS] 5. Anti-AI copy & zero-emoji audit passed across all UI and data files.")
+
+
 def main():
     test_js_syntax()
     test_seed_data_and_confidentiality()
     test_audit_engine_boundaries()
     test_zero_key_storage_security()
+    test_anti_ai_copy_and_zero_emoji()
     print("\nALL PROOFMRR VERIFICATION CHECKS PASSED!")
 
 

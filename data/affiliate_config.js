@@ -1,4 +1,4 @@
-// ProofMRR (真金榜) — Monetization, Sponsor Slots & Affiliate Stack Config
+// ProofMRR — Monetization, Sponsor Strip & Payment Stack Config
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) {
@@ -11,88 +11,62 @@
   return {
     brand: {
       name: 'ProofMRR',
-      zhName: '真金榜',
+      zhName: 'ProofMRR',
       siteUrl: 'https://1dulei.github.io/proofmrr/',
       repoSlug: '1dulei/proofmrr',
       contactEmail: 'duzi18810007664@gmail.com',
       paypalEmail: 'duzi18810007664@gmail.com'
     },
     sponsorConfig: {
-      earlyBirdPriceUsd: 99,
+      monthlyPriceUsd: 99,
       regularPriceUsd: 299,
       totalSlots: 20,
       remainingSlots: 17,
-      leftRailSlots: [
+      inlineSlots: [
         {
           id: 'sponsor-orderguard',
-          badgeEn: 'Founding Showcase',
-          badgeZh: '创世打样席位',
+          labelEn: 'FEATURED',
+          labelZh: '推荐应用',
           name: 'OrderGuard',
-          descEn: 'Shopify PO Box & Order Edit Guard — Live on Shopify App Store.',
-          descZh: 'Shopify 拦截 PO Box 丢件与自助改单插件（已上架官方商店）。',
-          ctaEn: 'Install Free',
-          ctaZh: '查看插件',
+          descEn: 'Shopify checkout PO Box validation and self-serve order editing.',
+          descZh: 'Shopify 结账地址校验与自助改单应用。',
+          ctaEn: 'App Store',
+          ctaZh: '查看应用',
           url: 'https://apps.shopify.com/orderguard-8?ref=proofmrr'
         },
         {
-          id: 'sponsor-slot-open-1',
+          id: 'sponsor-open',
           isOpenSlot: true,
-          badgeEn: 'Early-Bird Slot · $99/mo',
-          badgeZh: '早鸟黄金席位 · $99/月',
-          name: 'Your Product Here',
-          nameZh: '你的产品常驻曝光位',
-          descEn: 'Pinned beside live Stripe/Whop verified revenue rankings. High-intent founders & buyers.',
-          descZh: '常驻排行榜黄金侧栏，直面自带收款账户的出海开发者与高意愿买家。',
-          ctaEn: 'Book Slot ($99)',
-          ctaZh: '锁定早鸟位'
-        }
-      ],
-      rightRailSlots: [
-        {
-          id: 'sponsor-whop-stack',
-          badgeEn: 'Partner Stack',
-          badgeZh: '官方生态底座',
-          name: 'Launch on Whop',
-          nameZh: '用 Whop 搭建付费社群',
-          descEn: '0% monthly fee. Sell communities, AI tools & signals globally.',
-          descZh: '零月租费，全球收款卖付费社群、交易信号与 AI 工具。',
-          ctaEn: 'Start Selling →',
-          ctaZh: '免费开店 →',
-          url: 'https://whop.com/?ref=proofmrr'
-        },
-        {
-          id: 'sponsor-slot-open-2',
-          isOpenSlot: true,
-          badgeEn: '17/20 Slots Left',
-          badgeZh: '早鸟席位仅剩 17/20',
-          name: 'Reach Verified Builders',
-          nameZh: '精准触达高付费创业者',
-          descEn: 'Zero fake clicks. Rotating Times-Square placement across EN & ZH leaderboards.',
-          descZh: '中英双语榜同步曝光，拒绝刷量点击，明码标价按月自助预订。',
-          ctaEn: 'Reserve Now',
-          ctaZh: '立即预订'
+          labelEn: 'SPONSOR · $99/MO',
+          labelZh: '赞助席位 · $99/月',
+          name: 'Reserve a placement',
+          nameZh: '赞助位开放预订',
+          descEn: 'Fixed placement above the ledger across both English and Chinese views.',
+          descZh: '常驻中英双语主表顶部，触达独立开发者与出海产品团队。',
+          ctaEn: 'Book slot',
+          ctaZh: '预订席位'
         }
       ]
     },
     affiliateStacks: {
       Stripe: {
-        labelEn: 'Accept global cards (Stripe)',
-        labelZh: '同款全球收款 (Stripe)',
+        labelEn: 'Stripe',
+        labelZh: 'Stripe',
         url: 'https://stripe.com/?ref=proofmrr'
       },
       Whop: {
-        labelEn: 'Launch community on Whop',
-        labelZh: '同款社群变现 (Whop)',
+        labelEn: 'Whop',
+        labelZh: 'Whop',
         url: 'https://whop.com/?ref=proofmrr'
       },
       LemonSqueezy: {
-        labelEn: 'Global MoR tax-free (LemonSqueezy)',
-        labelZh: '免税全球收款 (LemonSqueezy)',
+        labelEn: 'LemonSqueezy',
+        labelZh: 'LemonSqueezy',
         url: 'https://www.lemonsqueezy.com/?ref=proofmrr'
       },
       Shopify: {
-        labelEn: 'Build Shopify Store / App',
-        labelZh: 'Shopify 生态开店/插件',
+        labelEn: 'Shopify',
+        labelZh: 'Shopify',
         url: 'https://www.shopify.com/?ref=proofmrr'
       }
     }

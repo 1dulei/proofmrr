@@ -3,185 +3,165 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProofMRR · 真金榜 — Verified Startup & Creator Revenue Leaderboard</title>
-  <meta name="description" content="ProofMRR (真金榜) — Bilingual verified revenue & 30-day momentum intelligence leaderboard for global indie startups, paid communities, and Chinese outbound AI builders. Zero fake screenshots." />
-  <meta property="og:title" content="ProofMRR · 真金榜 — Zero Fake Revenue Screenshots" />
-  <meta property="og:description" content="Read-only API verified 30-day net revenue & live momentum leaderboard for Global & Chinese Outbound AI tools, SaaS, and paid communities." />
-  <meta property="og:type" content="website" />
+  <title>ProofMRR — Independent Software &amp; Community Revenue Index</title>
+  <meta name="description" content="ProofMRR — Bilingual revenue index for independent software, AI products, and paid communities with read-only API verification." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-group">
-        <div class="brand-logo" aria-hidden="true">👑</div>
-        <div>
-          <div class="brand-title">ProofMRR <span class="brand-zh">· 真金榜</span></div>
-          <div class="brand-sub" id="hero-subtitle">防 P 图造假的出海与搞钱生态真金验资榜 · 只认账单不听故事</div>
-        </div>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand">
+        <a href="./" class="brand-mark">ProofMRR</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <span class="brand-desc" id="hero-subtitle">独立软件与数字社群营收索引</span>
       </div>
-      <div class="topbar-actions">
-        <button id="btn-lang" class="btn btn-ghost" type="button">EN / 中文</button>
-        <button id="btn-book-sponsor" class="btn btn-gold-outline" type="button">🔥 抢早鸟赞助位 ($99/月)</button>
-        <button id="btn-open-verify" class="btn btn-primary" type="button">⚡ 30秒只读验真上榜</button>
+      <div class="masthead-actions">
+        <button id="btn-lang" class="btn-text" type="button" aria-label="Switch Language">EN</button>
+        <button id="btn-theme" class="btn-icon" type="button" aria-label="Toggle Theme" title="切换明暗主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="btn-book-sponsor" class="btn-text" type="button">赞助席位</button>
+        <button id="btn-open-verify" class="btn-accent" type="button">接入验资</button>
       </div>
     </div>
   </header>
 
-  <section class="hero-strip">
-    <div class="hero-inner">
-      <div class="hero-stats" id="hero-stats">
-        <div class="stat-pill">
-          <span class="stat-label" data-i18n="statTracked">已收录标的</span>
-          <strong class="stat-val" id="stat-total">100</strong>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-label" data-i18n="statGlobal">国际榜 / 华语出海</span>
-          <strong class="stat-val" id="stat-split">50 / 50</strong>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-label" data-i18n="statVerified">官方验真项目</span>
-          <strong class="stat-val stat-green" id="stat-verified">1</strong>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-label" data-i18n="statSecurity">密钥安全承诺</span>
-          <strong class="stat-val stat-gold" data-i18n="statZeroStorage">浏览器直连 · 零留存</strong>
-        </div>
+  <main class="container main-wrap">
+    <!-- Single-line Editorial Dateline -->
+    <section class="dateline-bar">
+      <div class="dateline-left" id="dateline-summary">
+        收录 <strong id="stat-total">111</strong> 个项目（出海 <span id="stat-cn">61</span> · 国际 <span id="stat-global">50</span> · 已核验 <span id="stat-verified">1</span>）
       </div>
-      <p class="hero-note" id="hero-note">
-        默认按「🔥 近 30 天活水增速 + 验真权重」排序；超过 30 天未同步自动降权标灰防僵尸。公开估算项均透明标明推算口径，欢迎号主 30 秒认领验真或申诉修正。
-      </p>
-    </div>
-  </section>
-
-  <!-- Mobile compact sponsor strip -->
-  <section class="mobile-sponsor-strip" id="mobile-sponsor-strip" aria-label="Sponsors"></section>
-
-  <main class="shell">
-    <!-- Left Times-Square Sponsor Rail -->
-    <aside class="sponsor-rail" id="left-rail" aria-label="Left Sponsors"></aside>
-
-    <!-- Center Main Leaderboard -->
-    <section class="board-col">
-      <div class="controls-card">
-        <div class="tab-row" id="market-tabs" role="tablist">
-          <button class="tab-btn active" data-tab="all" type="button">🔥 全部总榜</button>
-          <button class="tab-btn" data-tab="cn_outbound" type="button">🇨🇳 华语出海榜</button>
-          <button class="tab-btn" data-tab="global" type="button">🌍 Global 国际榜</button>
-          <button class="tab-btn" data-tab="verified" type="button">👑 官方已验真</button>
-          <button class="tab-btn" data-tab="momentum" type="button">🚀 30天黑马增速</button>
-          <button class="tab-btn" data-tab="offers" type="button">💰 可收购标的</button>
-        </div>
-
-        <div class="filter-bar">
-          <div class="cat-pills" id="category-pills">
-            <button class="pill active" data-cat="all" type="button">全部赛道</button>
-            <button class="pill" data-cat="ai_tool" type="button">AI 工具 / Agent</button>
-            <button class="pill" data-cat="paid_community" type="button">付费搞钱社群</button>
-            <button class="pill" data-cat="ecom_plugin" type="button">电商与插件</button>
-            <button class="pill" data-cat="indie_saas" type="button">独立 SaaS</button>
-          </div>
-          <div class="search-sort-group">
-            <input id="search-input" class="search-input" type="search" placeholder="搜索项目名 / 赛道 / 收款栈..." />
-            <select id="sort-select" class="sort-select" aria-label="Sort">
-              <option value="default">排序：活水增速 + 验真优先</option>
-              <option value="mrr_desc">排序：月收入从高到低</option>
-              <option value="momentum_desc">排序：30天增速从高到低</option>
-            </select>
-          </div>
-        </div>
+      <div class="dateline-right" id="dateline-security">
+        Stripe / Whop 只读密钥浏览器直连核验 · 不留存任何密钥
       </div>
-
-      <div class="board-meta-line">
-        <span id="result-count">显示 100 个项目</span>
-        <span class="stale-legend" id="stale-legend">⏸️ 超 30 天未同步自动降权标灰</span>
-      </div>
-
-      <div class="project-list" id="project-list"></div>
     </section>
 
-    <!-- Right Times-Square Sponsor Rail -->
-    <aside class="sponsor-rail" id="right-rail" aria-label="Right Sponsors"></aside>
+    <!-- Native 2-column Hairline Sponsor Strip (zero horizontal scrollbar) -->
+    <section class="sponsor-strip" id="sponsor-strip" aria-label="Sponsors"></section>
+
+    <!-- Controls: Underline View Tabs + Compact Filter/Search -->
+    <section class="toolbar">
+      <nav class="tabs" id="market-tabs" role="tablist">
+        <button class="tab active" data-tab="all" type="button">全部</button>
+        <button class="tab" data-tab="cn_outbound" type="button">出海产品</button>
+        <button class="tab" data-tab="global" type="button">国际产品</button>
+        <button class="tab" data-tab="verified" type="button">已核验</button>
+        <button class="tab" data-tab="momentum" type="button">高增长</button>
+        <button class="tab" data-tab="offers" type="button">意向转让</button>
+      </nav>
+      <div class="toolbar-filters">
+        <select id="cat-select" class="select-ctrl" aria-label="Category">
+          <option value="all">全部类别</option>
+          <option value="ai_tool">AI 应用</option>
+          <option value="paid_community">付费社群</option>
+          <option value="ecom_plugin">电商工具</option>
+          <option value="indie_saas">独立软件</option>
+        </select>
+        <select id="sort-select" class="select-ctrl" aria-label="Sort">
+          <option value="mrr_desc">按月营收排序</option>
+          <option value="momentum_desc">按30日变化排序</option>
+          <option value="verified_first">已核验优先</option>
+        </select>
+        <input id="search-input" class="search-ctrl" type="search" placeholder="筛选名称、类别或收款栈..." />
+      </div>
+    </section>
+
+    <!-- Precision Hairline Financial Ledger Table -->
+    <section class="ledger-wrap">
+      <div class="ledger-head">
+        <div class="col-rank">#</div>
+        <div class="col-name" data-i18n="colProject">项目</div>
+        <div class="col-cat" data-i18n="colCategory">类别</div>
+        <div class="col-mrr" data-i18n="colMrr">月营收 (30日)</div>
+        <div class="col-mom" data-i18n="colMomentum">30日变化</div>
+        <div class="col-status" data-i18n="colStatus">状态</div>
+      </div>
+      <div class="ledger-body" id="project-list"></div>
+    </section>
+
+    <div class="ledger-footnote">
+      <span id="result-count">当前显示 111 项</span>
+      <span id="stale-legend">超过 30 天未更新的数据自动标灰并沉底</span>
+    </div>
   </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <div id="footer-copy">
-        ProofMRR · 真金榜 — Built for verified transparency. Unverified estimates show transparent public signal formulas; founders can verify in 30s or request corrections anytime.
-      </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-copy">ProofMRR · 公开估算条目均基于公开定价与访问/成员区间折算，项目方可随时接入只读密钥覆盖或申请修正。</span>
       <div class="footer-links">
-        <a href="https://github.com/1dulei/proofmrr" target="_blank" rel="noopener">GitHub Repo</a>
-        <a href="mailto:duzi18810007664@gmail.com">Contact / Sponsor</a>
+        <a href="https://github.com/1dulei/proofmrr" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:duzi18810007664@gmail.com">Contact</a>
       </div>
     </div>
   </footer>
 
-  <!-- Modal 1: 30s Read-Only API Verification & HD Brag Card Generator -->
+  <!-- Modal 1: Read-Only Verification & Audit Certificate -->
   <div class="modal-backdrop hidden" id="verify-modal" role="dialog" aria-modal="true" aria-labelledby="verify-modal-title">
     <div class="modal-box modal-wide">
-      <div class="modal-header">
-        <h2 id="verify-modal-title">⚡ 30秒只读 API 验真 & 生成高清防伪战绩卡</h2>
-        <button class="modal-close" data-close="verify-modal" type="button" aria-label="Close">✕</button>
+      <div class="modal-head">
+        <h2 id="verify-modal-title">营收只读核验</h2>
+        <button class="modal-close" data-close="verify-modal" type="button" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
-        <div class="security-banner" id="security-banner">
-          🔒 <strong>零密钥留存安全承诺：</strong>Stripe 与 Whop 只读密钥在你的浏览器本地直连官方接口核验，绝不写入本地缓存、绝不上传任何第三方服务器；系统强制拦截写权限密钥 (sk_*) 与测试假单 (rk_test_*)。
-        </div>
+        <p class="security-note" id="security-banner">
+          Stripe 与 Whop 只读密钥在当前浏览器本地直接请求官方接口，绝不写入缓存或上传第三方服务器。系统自动拦截写权限密钥 (sk_*) 与测试环境密钥 (rk_test_*)，并剔除测试单、拒付单与退款。
+        </p>
 
         <div class="verify-grid">
-          <div class="verify-form-col">
+          <div class="verify-form">
             <div class="field">
-              <label for="v-provider" data-i18n="lblProvider">1. 选择收款渠道</label>
-              <select id="v-provider" class="input">
-                <option value="stripe">Stripe (浏览器直连 · 仅需 rk_live_ 只读密钥)</option>
-                <option value="whop">Whop (浏览器直连 · Read-Only API Key)</option>
-                <option value="lemonsqueezy">LemonSqueezy (本地 CLI 零泄密验真)</option>
+              <label for="v-provider" data-i18n="lblProvider">收款渠道</label>
+              <select id="v-provider" class="input-ctrl">
+                <option value="stripe">Stripe (仅需 rk_live_ 只读密钥)</option>
+                <option value="whop">Whop (Read-Only API Key)</option>
+                <option value="lemonsqueezy">LemonSqueezy (本地 CLI 核验)</option>
               </select>
             </div>
             <div class="field">
-              <label for="v-project-name" data-i18n="lblProjectName">2. 项目名称（认领已有或新增）</label>
-              <input id="v-project-name" class="input" type="text" placeholder="例如：My AI Tool" />
+              <label for="v-project-name" data-i18n="lblProjectName">项目名称</label>
+              <input id="v-project-name" class="input-ctrl" type="text" placeholder="例如：Acme Studio" />
             </div>
             <div class="field">
-              <label for="v-domain" data-i18n="lblDomain">3. 官网域名</label>
-              <input id="v-domain" class="input" type="text" placeholder="例如：myapp.com" />
+              <label for="v-domain" data-i18n="lblDomain">官网域名</label>
+              <input id="v-domain" class="input-ctrl" type="text" placeholder="例如：acme.app" />
             </div>
             <div class="field">
-              <label for="v-api-key" data-i18n="lblApiKey">4. 粘贴只读密钥（不会保存）</label>
-              <input id="v-api-key" class="input mono" type="password" autocomplete="off" spellcheck="false" placeholder="rk_live_... 或点击下方沙盒演示" />
+              <label for="v-api-key" data-i18n="lblApiKey">只读 API 密钥（仅内存校验，不保存）</label>
+              <input id="v-api-key" class="input-ctrl mono" type="password" autocomplete="off" spellcheck="false" placeholder="rk_live_..." />
             </div>
 
-            <div class="verify-actions">
-              <button id="btn-run-verify" class="btn btn-primary" type="button">🚀 立即反注水验真</button>
-              <button id="btn-run-sandbox" class="btn btn-gold-outline" type="button">🎮 用沙盒演示密钥体验</button>
+            <div class="btn-row">
+              <button id="btn-run-verify" class="btn-accent" type="button">开始核验</button>
+              <button id="btn-run-sandbox" class="btn-outline" type="button">载入示例数据</button>
             </div>
 
-            <div class="guide-box" id="provider-guide">
-              <strong>15 秒生成安全只读密钥：</strong><br />
-              Stripe Dashboard → Developers → API keys → Create restricted key → 仅勾选 <code>Charges: Read</code> → 复制 <code>rk_live_...</code>。
-            </div>
-
-            <div class="verify-error hidden" id="verify-error"></div>
+            <div class="guide-note" id="provider-guide"></div>
+            <div class="error-box hidden" id="verify-error"></div>
           </div>
 
-          <div class="verify-result-col">
-            <div id="verify-empty-state" class="empty-preview">
-              <div class="empty-icon">👑</div>
-              <p id="empty-preview-text">点击左侧「🎮 用沙盒演示密钥体验」或填入只读密钥，1 秒预览 2400×1260 高清黑金防伪战绩海报卡与反注水审计报告。</p>
+          <div class="verify-preview">
+            <div id="verify-empty-state" class="empty-box">
+              <p id="empty-preview-text">输入只读密钥或点击「载入示例数据」，即可生成 2400×1260 高清营收核验凭证与嵌入式徽章。</p>
             </div>
 
             <div id="verify-success-state" class="hidden">
-              <div class="audit-summary" id="audit-summary"></div>
-              <div class="canvas-wrap">
+              <div class="audit-kpis" id="audit-summary"></div>
+              <div class="canvas-frame">
                 <canvas id="brag-canvas"></canvas>
               </div>
-              <div class="export-actions">
-                <button id="btn-download-png" class="btn btn-primary" type="button">⬇️ 下载高清 PNG 海报</button>
-                <button id="btn-share-x" class="btn btn-ghost" type="button">𝕏 一键发推炫耀</button>
-                <button id="btn-copy-badge" class="btn btn-ghost" type="button">📋 复制防伪徽章代码</button>
-                <button id="btn-submit-claim" class="btn btn-gold-outline" type="button">👑 提交脱敏回执正式上榜</button>
+              <div class="btn-row" style="margin-top: 12px;">
+                <button id="btn-download-png" class="btn-accent" type="button">下载 PNG 凭证</button>
+                <button id="btn-share-x" class="btn-outline" type="button">分享至 X</button>
+                <button id="btn-copy-badge" class="btn-outline" type="button">复制徽章代码</button>
+                <button id="btn-submit-claim" class="btn-outline" type="button">提交脱敏回执上榜</button>
               </div>
-              <div class="copy-toast hidden" id="copy-toast"></div>
+              <div class="toast-msg hidden" id="copy-toast"></div>
             </div>
           </div>
         </div>
@@ -189,23 +169,23 @@
     </div>
   </div>
 
-  <!-- Modal 2: Sponsor Slot Booking -->
+  <!-- Modal 2: Sponsor Booking -->
   <div class="modal-backdrop hidden" id="sponsor-modal" role="dialog" aria-modal="true" aria-labelledby="sponsor-modal-title">
     <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="sponsor-modal-title">🔥 抢占 ProofMRR · 真金榜早鸟黄金赞助位</h2>
-        <button class="modal-close" data-close="sponsor-modal" type="button" aria-label="Close">✕</button>
+      <div class="modal-head">
+        <h2 id="sponsor-modal-title">赞助席位预订</h2>
+        <button class="modal-close" data-close="sponsor-modal" type="button" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body" id="sponsor-modal-body"></div>
     </div>
   </div>
 
-  <!-- Modal 3: Correction / Opt-Out Request -->
+  <!-- Modal 3: Correction / Opt-Out -->
   <div class="modal-backdrop hidden" id="correct-modal" role="dialog" aria-modal="true" aria-labelledby="correct-modal-title">
     <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="correct-modal-title">📝 修正公开估算 / 申请隐藏项目</h2>
-        <button class="modal-close" data-close="correct-modal" type="button" aria-label="Close">✕</button>
+      <div class="modal-head">
+        <h2 id="correct-modal-title">修正估算或申请移除</h2>
+        <button class="modal-close" data-close="correct-modal" type="button" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body" id="correct-modal-body"></div>
     </div>
