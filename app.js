@@ -66,7 +66,7 @@
       statZeroStorage: 'In-Browser · Zero Storage',
       heroNote: 'Default ranking prioritizes 30-day live momentum & verified status; projects unsynced >30 days are auto-demoted as Stale. Every estimate shows its transparent public formula.',
       tabs: {
-        all: '🔥 All 100',
+        all: '🔥 All Projects',
         cn_outbound: '🇨🇳 CN Outbound',
         global: '🌍 Global',
         verified: '👑 API Verified',
