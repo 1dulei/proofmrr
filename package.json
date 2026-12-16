@@ -1,0 +1,20 @@
+{
+  "name": "proofmrr",
+  "version": "1.0.0",
+  "description": "ProofMRR (真金榜) — Bilingual verified revenue & momentum intelligence leaderboard for global indie startups, paid communities, and Chinese outbound AI builders.",
+  "type": "module",
+  "scripts": {
+    "verify:cli": "node cli_verify.mjs",
+    "test": "uv run python verify_proofmrr.py"
+  },
+  "keywords": [
+    "mrr",
+    "verified-revenue",
+    "leaderboard",
+    "stripe",
+    "whop",
+    "indie-hackers",
+    "ai-startups"
+  ],
+  "license": "MIT"
+}

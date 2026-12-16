@@ -1,0 +1,44 @@
+name: Publish Approved Verified Claim
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publish-claim:
+    if: github.event.label.name == 'approved-claim'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate & Log Approved Receipt
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.issue.body || '';
+            const secretPattern = /(sk_live_|sk_test_|rk_live_|rk_test_|whop_[A-Za-z0-9_-]{8,})/i;
+            if (secretPattern.test(body)) {
+              core.setFailed('SECURITY BLOCK: Issue body contains a sensitive API key pattern.');
+              return;
+            }
+            const match = body.match(/```json\s*([\s\S]*?)```/);
+            if (!match) {
+              core.setFailed('No JSON receipt block found in approved issue.');
+              return;
+            }
+            const receipt = JSON.parse(match[1]);
+            if (typeof receipt.net30dUsd !== 'number' || !receipt.auditFingerprint) {
+              core.setFailed('Receipt missing required net30dUsd or auditFingerprint.');
+              return;
+            }
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: `✅ Validated sanitized receipt \`${receipt.auditFingerprint}\` ($${receipt.net30dUsd}/30d net). Ready for leaderboard merge.`
+            });
