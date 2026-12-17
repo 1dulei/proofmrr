@@ -4,6 +4,7 @@
   "description": "ProofMRR (真金榜) — Bilingual verified revenue & momentum intelligence leaderboard for global indie startups, paid communities, and Chinese outbound AI builders.",
   "type": "module",
   "scripts": {
+    "build:pseo": "node scripts/build_pseo.mjs",
     "verify:cli": "node cli_verify.mjs",
     "test": "uv run python verify_proofmrr.py"
   },

@@ -62,6 +62,8 @@
       resultCount: (n) => `当前显示 ${n} 项`,
       staleLegend: '超过 30 天未更新自动沉底',
       footerCorrect: '修正公开估算或申请移除',
+      footerDir: '项目索引 (111)',
+      dossierLink: '档案',
       footerCopy: 'ProofMRR · 公开估算条目基于公开定价与访问/成员区间折算，项目方可随时接入只读密钥覆盖或申请移除。',
       verifiedStamp: '已核验 · 凭证',
       estStamp: '预估',
@@ -112,6 +114,8 @@
       resultCount: (n) => `Showing ${n} entries`,
       staleLegend: 'Entries unsynced >30d are demoted',
       footerCorrect: 'Correct estimate or opt out',
+      footerDir: 'Directory (111)',
+      dossierLink: 'Profile',
       footerCopy: 'ProofMRR · Estimates are derived from public pricing and traffic/member bands. Founders may verify via read-only API or opt out anytime.',
       verifiedStamp: 'VERIFIED · PROOF',
       estStamp: 'EST.',
@@ -250,6 +254,8 @@
     document.getElementById('search-input').placeholder = t.searchPlaceholder;
     document.getElementById('stale-legend').textContent = t.staleLegend;
     document.getElementById('btn-footer-correct').textContent = t.footerCorrect;
+    const footerDirEl = document.getElementById('footer-dir-link');
+    if (footerDirEl) footerDirEl.textContent = t.footerDir;
     document.getElementById('footer-copy').textContent = t.footerCopy;
 
     const all = DATA.projects || [];
@@ -363,6 +369,7 @@
               <span class="micro-tag">${regionTag}</span>
               ${stale ? `<span class="micro-tag">${escapeHtml(t.staleTag)}</span>` : ''}
               ${p.openToOffers ? `<span class="micro-tag offer">${escapeHtml(t.offerTag)}</span>` : ''}
+              <a class="row-dossier-link" href="./p/${escapeHtml(p.id)}.html">${escapeHtml(t.dossierLink)}</a>
             </div>
             <p class="row-desc">${escapeHtml(desc)}</p>
           </div>
@@ -705,8 +712,28 @@
     });
   }
 
+  const urlParams = new URLSearchParams(window.location.search);
+  const qLang = urlParams.get('lang');
+  if (qLang === 'en' || qLang === 'zh') {
+    state.lang = qLang;
+  }
+  if (urlParams.get('theme') === 'dark') {
+    state.theme = 'dark';
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+
   applyI18n();
   renderSpotlights();
   renderBoard();
   bindEvents();
+
+  const claimId = urlParams.get('claim');
+  const correctId = urlParams.get('correct');
+  if (claimId) {
+    const proj = (DATA.projects || []).find((x) => x.id === claimId);
+    openVerifyModal(proj || null, false);
+  } else if (correctId) {
+    const proj = (DATA.projects || []).find((x) => x.id === correctId);
+    openCorrectModal(proj || null);
+  }
 })();

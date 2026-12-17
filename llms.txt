@@ -1,0 +1,123 @@
+# ProofMRR — Independent Software & Community Revenue Index
+
+> Live site: https://1dulei.github.io/proofmrr/
+> Full HTML Directory: https://1dulei.github.io/proofmrr/p/index.html
+> Source repository: https://github.com/1dulei/proofmrr
+
+## Summary
+ProofMRR is an open-source, bilingual (English / Chinese) revenue index tracking 111 independent software products, outbound AI tools, ecommerce apps, and paid communities.
+Revenue verification runs strictly client-side via direct browser CORS calls to Stripe (`rk_live_*` restricted read-only keys) and Whop, or via a local zero-upload Node.js CLI for LemonSqueezy. API keys are never persisted or transmitted to third-party servers.
+
+## Indexed Projects (111 Profiles)
+
+- [Midjourney](https://1dulei.github.io/proofmrr/p/midjourney.html): $15.0M-$25.0M/mo (Estimated, 30d +4.2%, Stripe) — Subscription-based AI image generation service.
+- [Cursor](https://1dulei.github.io/proofmrr/p/cursor.html): $8.0M-$16.0M/mo (Estimated, 30d +24.5%, Stripe) — AI code editor built on VS Code.
+- [ElevenLabs](https://1dulei.github.io/proofmrr/p/elevenlabs.html): $7.0M-$12.0M/mo (Estimated, 30d +18.6%, Stripe) — AI voice synthesis, dubbing, and audio API.
+- [HeyGen](https://1dulei.github.io/proofmrr/p/heygen.html): $5.5M-$9.5M/mo (Estimated, 30d +21.4%, Stripe) — AI avatar video generation and multi-language dubbing.
+- [Perplexity](https://1dulei.github.io/proofmrr/p/perplexity.html): $5.0M-$9.5M/mo (Estimated, 30d +19.8%, Stripe) — Real-time web answer engine with source citations.
+- [Kling AI (可灵国际版)](https://1dulei.github.io/proofmrr/p/kling-ai.html): $4.5M-$9.0M/mo (Estimated, 30d +33.7%, Stripe) — High-resolution AI video generation studio.
+- [Suno](https://1dulei.github.io/proofmrr/p/suno.html): $4.0M-$8.0M/mo (Estimated, 30d +16.2%, Stripe) — AI music and vocal track generation platform.
+- [AfterShip](https://1dulei.github.io/proofmrr/p/aftership.html): $4.0M-$7.0M/mo (Estimated, 30d +9.8%, Shopify) — Post-purchase shipment tracking and returns SaaS.
+- [Lovable](https://1dulei.github.io/proofmrr/p/lovable.html): $3.5M-$7.0M/mo (Estimated, 30d +38.4%, Stripe) — Prompt-to-full-stack web application builder.
+- [Framer](https://1dulei.github.io/proofmrr/p/framer.html): $3.5M-$6.0M/mo (Estimated, 30d +18.2%, Stripe) — Visual web design and site hosting platform.
+- [Plaud Note](https://1dulei.github.io/proofmrr/p/plaud-note.html): $3.0M-$6.5M/mo (Estimated, 30d +23.1%, Shopify) — AI voice recorder hardware paired with summary SaaS.
+- [Bolt.new](https://1dulei.github.io/proofmrr/p/bolt-new.html): $3.0M-$6.0M/mo (Estimated, 30d +29.1%, Stripe) — Browser-based full-stack coding and deployment sandbox.
+- [Manus](https://1dulei.github.io/proofmrr/p/manus-im.html): $2.8M-$6.0M/mo (Estimated, 30d +48.6%, Stripe) — Autonomous general-purpose cloud AI agent.
+- [OpusClip](https://1dulei.github.io/proofmrr/p/opus-clip.html): $2.5M-$4.8M/mo (Estimated, 30d +19.2%, Stripe) — Long-to-short video clipping and captioning engine.
+- [Gauth](https://1dulei.github.io/proofmrr/p/gauthmath.html): $2.4M-$4.5M/mo (Estimated, 30d +10.8%, Stripe) — AI photo math solver and homework assistant.
+- [PolyBuzz (Poly.AI)](https://1dulei.github.io/proofmrr/p/polybuzz.html): $2.2M-$4.2M/mo (Estimated, 30d +27.3%, Stripe) — AI character roleplay and companion chat app.
+- [Hailuo AI (海螺视频)](https://1dulei.github.io/proofmrr/p/hailuo-ai.html): $2.0M-$4.2M/mo (Estimated, 30d +28.4%, Stripe) — AI video generation tool for short-form creators.
+- [Monica](https://1dulei.github.io/proofmrr/p/monica-im.html): $1.8M-$3.5M/mo (Estimated, 30d +13.5%, Stripe) — Multi-model AI browser sidebar extension.
+- [Genspark](https://1dulei.github.io/proofmrr/p/genspark.html): $1.5M-$3.2M/mo (Estimated, 30d +39.5%, Stripe) — AI research agent generating structured pages and slides.
+- [Talkie](https://1dulei.github.io/proofmrr/p/talkie-ai.html): $1.6M-$3.1M/mo (Estimated, 30d +12.4%, Stripe) — AI character chat with collectible card mechanics.
+- [Fotor](https://1dulei.github.io/proofmrr/p/fotor.html): $1.4M-$2.6M/mo (Estimated, 30d +6.3%, Stripe) — Online photo editor and AI design platform.
+- [beehiiv](https://1dulei.github.io/proofmrr/p/beehiiv.html): $1.4M-$2.4M/mo (Estimated, 30d +17.5%, Stripe) — Newsletter publishing, growth, and ad network.
+- [Sider](https://1dulei.github.io/proofmrr/p/sider-ai.html): $1.2M-$2.4M/mo (Estimated, 30d +11.4%, Stripe) — Multi-model browser AI sidebar and reading assistant.
+- [Question.AI](https://1dulei.github.io/proofmrr/p/question-ai.html): $950k-$1.9M/mo (Estimated, 30d +8.1%, Stripe) — Multi-subject AI study and homework solver.
+- [PixVerse](https://1dulei.github.io/proofmrr/p/pixverse.html): $900k-$1.9M/mo (Estimated, 30d +24.9%, Stripe) — AI video effects and short animation creator app.
+- [DSers](https://1dulei.github.io/proofmrr/p/dsers.html): $900k-$1.8M/mo (Estimated, 30d +6.4%, Shopify) — AliExpress dropshipping order fulfillment for Shopify.
+- [Vidnoz AI](https://1dulei.github.io/proofmrr/p/vidnoz.html): $850k-$1.7M/mo (Estimated, 30d +14.1%, Stripe) — AI avatar and marketing video generator for SMBs.
+- [Lemon Squeezy](https://1dulei.github.io/proofmrr/p/lemonsqueezy.html): $900k-$1.6M/mo (Estimated, 30d +12.1%, LemonSqueezy) — Merchant of Record for software subscriptions and tax.
+- [FastMoss](https://1dulei.github.io/proofmrr/p/fastmoss.html): $800k-$1.7M/mo (Estimated, 30d +24.8%, Stripe) — Hourly TikTok Shop creator and livestream analytics.
+- [SeaArt AI](https://1dulei.github.io/proofmrr/p/seaart.html): $800k-$1.6M/mo (Estimated, 30d +9.6%, Stripe) — AI image generation community and model host.
+- [PopAi](https://1dulei.github.io/proofmrr/p/popai.html): $750k-$1.5M/mo (Estimated, 30d +8.2%, Stripe) — AI slide deck, document, and study workspace.
+- [Kalodata](https://1dulei.github.io/proofmrr/p/kalodata.html): $700k-$1.5M/mo (Estimated, 30d +26.2%, Stripe) — TikTok Shop product and creator sales analytics.
+- [Meshy AI](https://1dulei.github.io/proofmrr/p/meshy-ai.html): $650k-$1.3M/mo (Estimated, 30d +22.8%, Stripe) — Text and image to 3D asset generator.
+- [HIX.AI](https://1dulei.github.io/proofmrr/p/hix-ai.html): $600k-$1.3M/mo (Estimated, 30d -5.4%, Stripe) — AI writing, SEO, and paraphrasing tool suite.
+- [Raycast](https://1dulei.github.io/proofmrr/p/raycast.html): $650k-$1.1M/mo (Estimated, 30d +14.3%, Stripe) — Extensible macOS launcher with AI commands.
+- [Vidu](https://1dulei.github.io/proofmrr/p/vidu.html): $550k-$1.1M/mo (Estimated, 30d +29.3%, Stripe) — Multi-subject consistent AI video generator.
+- [Jenni AI](https://1dulei.github.io/proofmrr/p/jenni-ai.html): $600k-$1.0M/mo (Estimated, 30d +11.2%, Stripe) — Academic writing and citation assistant for researchers.
+- [Cutout.Pro](https://1dulei.github.io/proofmrr/p/cutout-pro.html): $550k-$1.1M/mo (Estimated, 30d +3.2%, Stripe) — AI background removal and photo restoration API.
+- [Submagic](https://1dulei.github.io/proofmrr/p/submagic.html): $550k-$900k/mo (Estimated, 30d +14.5%, Stripe) — Automated captions and B-roll editor for short videos.
+- [Ghost(Pro)](https://1dulei.github.io/proofmrr/p/ghost-pro.html): $600k-$820k/mo (Estimated, 30d +5.4%, Stripe) — Independent publishing CMS with native memberships.
+- [Whop Content Rewards](https://1dulei.github.io/proofmrr/p/whop-content-rewards.html): $450k-$900k/mo (Estimated, 30d +62.5%, Whop) — Pay-per-view short-form video clipping bounty network.
+- [Dify Cloud](https://1dulei.github.io/proofmrr/p/dify-cloud.html): $450k-$950k/mo (Estimated, 30d +28.9%, Stripe) — Open-source LLM workflow and agent orchestration.
+- [PiPiADS](https://1dulei.github.io/proofmrr/p/pipiads.html): $450k-$950k/mo (Estimated, 30d +9.1%, Stripe) — TikTok and Meta ad creative intelligence database.
+- [Cal.com](https://1dulei.github.io/proofmrr/p/cal-com.html): $400k-$750k/mo (Estimated, 30d +14%, Stripe) — Open-source scheduling and calendar booking platform.
+- [Tripo 3D](https://1dulei.github.io/proofmrr/p/tripo3d.html): $350k-$750k/mo (Estimated, 30d +26.4%, Stripe) — Fast AI 3D model generation web app and API.
+- [Immersive Translate (沉浸式翻译)](https://1dulei.github.io/proofmrr/p/immersive-translate.html): $350k-$700k/mo (Estimated, 30d +14.9%, Stripe) — Bilingual webpage, PDF, and subtitle translation extension.
+- [ParcelPanel](https://1dulei.github.io/proofmrr/p/parcelpanel.html): $350k-$700k/mo (Estimated, 30d +12.6%, Shopify) — Shopify order tracking and branded status pages.
+- [Taplio](https://1dulei.github.io/proofmrr/p/taplio.html): $320k-$520k/mo (Estimated, 30d +6.1%, Stripe) — LinkedIn content scheduling and lead CRM.
+- [Felo Search](https://1dulei.github.io/proofmrr/p/felo-ai.html): $280k-$560k/mo (Estimated, 30d +25.6%, Stripe) — Cross-language AI search and mind-map assistant.
+- [PicWish](https://1dulei.github.io/proofmrr/p/picwish.html): $280k-$560k/mo (Estimated, 30d +7.9%, Stripe) — Batch AI product cutout and studio backgrounds.
+- [Paperform](https://1dulei.github.io/proofmrr/p/paperform.html): $300k-$480k/mo (Estimated, 30d +2.8%, Stripe) — Online forms, bookings, and payment pages for SMBs.
+- [Tensor.Art](https://1dulei.github.io/proofmrr/p/tensor-art.html): $260k-$540k/mo (Estimated, 30d +7.5%, Stripe) — Online Stable Diffusion and Flux model hosting.
+- [Tally](https://1dulei.github.io/proofmrr/p/tally.html): $240k-$380k/mo (Estimated, 30d +15.1%, Stripe) — Document-style online form and survey builder.
+- [Aragon AI](https://1dulei.github.io/proofmrr/p/aragon-ai.html): $220k-$380k/mo (Estimated, 30d +5.9%, Stripe) — Consumer AI portrait and headshot generator.
+- [Plausible Analytics](https://1dulei.github.io/proofmrr/p/plausible.html): $220k-$320k/mo (Estimated, 30d +8.7%, Stripe) — Privacy-focused web analytics without cookies.
+- [Vmake AI](https://1dulei.github.io/proofmrr/p/vmake-ai.html): $180k-$380k/mo (Estimated, 30d +13.8%, Stripe) — AI fashion model and video quality enhancer.
+- [TweetHunter](https://1dulei.github.io/proofmrr/p/tweethunter.html): $180k-$310k/mo (Estimated, 30d -4.3%, Stripe) — X content library, scheduler, and CRM automation.
+- [VanceAI](https://1dulei.github.io/proofmrr/p/vanceai.html): $160k-$340k/mo (Estimated, 30d -2.8%, Stripe) — AI image upscaling and denoising suite.
+- [Trustoo](https://1dulei.github.io/proofmrr/p/trustoo.html): $160k-$340k/mo (Estimated, 30d +15.7%, Shopify) — Shopify product reviews and photo social proof app.
+- [HeadshotPro](https://1dulei.github.io/proofmrr/p/headshotpro.html): $160k-$280k/mo (Estimated, 30d +7.2%, Stripe) — AI corporate headshots for remote teams.
+- [Pokecut](https://1dulei.github.io/proofmrr/p/pokecut.html): $140k-$290k/mo (Estimated, 30d +9.4%, Stripe) — Mobile AI product photo editor for online sellers.
+- [Polar](https://1dulei.github.io/proofmrr/p/polar-sh.html): $120k-$260k/mo (Estimated, 30d +44.8%, Stripe) — Open-source developer billing and Merchant of Record.
+- [Screen Studio](https://1dulei.github.io/proofmrr/p/screen-studio.html): $140k-$240k/mo (Estimated, 30d +9.5%, LemonSqueezy) — macOS screen recorder with automated cursor zoom.
+- [Fish Audio](https://1dulei.github.io/proofmrr/p/fish-audio.html): $120k-$260k/mo (Estimated, 30d +36.8%, Stripe) — Low-latency AI text-to-speech and voice cloning API.
+- [Mapify (Xmind AI)](https://1dulei.github.io/proofmrr/p/mapify-so.html): $120k-$260k/mo (Estimated, 30d +17.8%, Stripe) — AI mind-map generator for videos, PDFs, and web pages.
+- [Wealth Group](https://1dulei.github.io/proofmrr/p/whop-wealth-group.html): $120k-$240k/mo (Estimated, 30d +26.8%, Whop) — Crypto and macro research membership on Whop.
+- [Shoplus](https://1dulei.github.io/proofmrr/p/shoplus.html): $110k-$240k/mo (Estimated, 30d +7.3%, Stripe) — TikTok product discovery and store analytics tool.
+- [ParlayScience](https://1dulei.github.io/proofmrr/p/whop-parlayscience.html): $110k-$220k/mo (Estimated, 30d +31.2%, Whop) — Sports data modeling and daily picks community.
+- [Carrd](https://1dulei.github.io/proofmrr/p/carrd.html): $120k-$200k/mo (Estimated, 30d +3.1%, Stripe) — Lightweight one-page website builder.
+- [Eagle](https://1dulei.github.io/proofmrr/p/eagle-cool.html): $110k-$210k/mo (Estimated, 30d +4.6%, Stripe) — Local digital asset and design file organizer.
+- [ChatDOC](https://1dulei.github.io/proofmrr/p/chatdoc.html): $95k-$190k/mo (Estimated, 30d -3.5%, Stripe) — PDF and document reader with inline source citations.
+- [Photo AI](https://1dulei.github.io/proofmrr/p/photo-ai.html): $110k-$160k/mo (Estimated, 30d +6.4%, Stripe) — AI portrait and synthetic model photo studio.
+- [Stock Dads](https://1dulei.github.io/proofmrr/p/whop-stock-dads.html): $95k-$180k/mo (Estimated, 30d +11.7%, Whop) — Options education and live trading rooms on Whop.
+- [Flowith](https://1dulei.github.io/proofmrr/p/flowith.html): $85k-$190k/mo (Estimated, 30d +34.2%, Stripe) — 2D infinite canvas workspace for AI agent workflows.
+- [CleanShot X](https://1dulei.github.io/proofmrr/p/cleanshot.html): $95k-$170k/mo (Estimated, 30d +4.1%, Stripe) — macOS screenshot capture and cloud annotation suite.
+- [The Haven Crypto](https://1dulei.github.io/proofmrr/p/whop-the-haven.html): $90k-$175k/mo (Estimated, 30d +12.2%, Whop) — Crypto market analysis and daily trade briefs.
+- [Dub.co](https://1dulei.github.io/proofmrr/p/dub-co.html): $90k-$165k/mo (Estimated, 30d +22.4%, Stripe) — Link attribution, short URLs, and affiliate tracking.
+- [Kaizen Trading](https://1dulei.github.io/proofmrr/p/whop-kaizen.html): $80k-$160k/mo (Estimated, 30d +19.4%, Whop) — Options and futures trade alert community on Whop.
+- [AFFiNE](https://1dulei.github.io/proofmrr/p/affine-pro.html): $75k-$160k/mo (Estimated, 30d +15.3%, Stripe) — Local-first docs and whiteboard workspace with sync.
+- [Wegic](https://1dulei.github.io/proofmrr/p/wegic-ai.html): $70k-$155k/mo (Estimated, 30d +18.7%, Stripe) — Conversational AI website builder and hosting.
+- [Chatbox AI](https://1dulei.github.io/proofmrr/p/chatbox-ai.html): $65k-$145k/mo (Estimated, 30d +16.4%, Stripe) — Cross-platform desktop AI client with model credits.
+- [Typefully](https://1dulei.github.io/proofmrr/p/typefully.html): $75k-$130k/mo (Estimated, 30d +9.3%, Stripe) — Drafting, scheduling, and analytics for X and LinkedIn.
+- [flomo (浮墨笔记)](https://1dulei.github.io/proofmrr/p/flomo.html): $65k-$120k/mo (Estimated, 30d +3.4%, Stripe) — Lightweight card-based memo and note app.
+- [Ayecon Academy](https://1dulei.github.io/proofmrr/p/whop-ayecon.html): $60k-$120k/mo (Estimated, 30d +14.8%, Whop) — Live futures and FX trading mentorship on Whop.
+- [TypingMind](https://1dulei.github.io/proofmrr/p/typingmind.html): $65k-$115k/mo (Estimated, 30d +10.6%, LemonSqueezy) — BYOK desktop and web interface for multiple LLMs.
+- [LobeChat Cloud](https://1dulei.github.io/proofmrr/p/lobehub.html): $55k-$130k/mo (Estimated, 30d +19.7%, Stripe) — Open-source AI chat workspace and cloud sync.
+- [Zeabur](https://1dulei.github.io/proofmrr/p/zeabur.html): $45k-$110k/mo (Estimated, 30d +31.5%, Stripe) — One-click cloud PaaS deployment for developers.
+- [Senja](https://1dulei.github.io/proofmrr/p/senja.html): $55k-$95k/mo (Estimated, 30d +12.8%, Stripe) — Customer testimonial collection and embed widgets.
+- [PDF.ai](https://1dulei.github.io/proofmrr/p/pdf-ai.html): $55k-$95k/mo (Estimated, 30d -6.8%, Stripe) — Interactive document Q&A for PDF files.
+- [Trickle](https://1dulei.github.io/proofmrr/p/trickle-so.html): $45k-$105k/mo (Estimated, 30d +23.4%, Stripe) — Visual AI web app builder with built-in database.
+- [MediaLabs Clipping](https://1dulei.github.io/proofmrr/p/whop-medialabs.html): $45k-$95k/mo (Estimated, 30d +35.4%, Whop) — Short-form clipping workflow and creator network.
+- [ShipFast](https://1dulei.github.io/proofmrr/p/shipfast.html): $45k-$85k/mo (Estimated, 30d -5.1%, Stripe) — Next.js starter boilerplate for SaaS launches.
+- [Logseq](https://1dulei.github.io/proofmrr/p/logseq.html): $40k-$85k/mo (Estimated, 30d +2.1%, Stripe) — Privacy-first outliner and knowledge graph.
+- [Bannerbear](https://1dulei.github.io/proofmrr/p/bannerbear.html): $40k-$68k/mo (Estimated, 30d +1.8%, Stripe) — Automated image and video rendering API.
+- [Snipaste Pro](https://1dulei.github.io/proofmrr/p/snipaste.html): $35k-$75k/mo (Estimated, 30d +2.3%, Stripe) — Desktop screenshot and screen-pinning software.
+- [Resell Calendar](https://1dulei.github.io/proofmrr/p/whop-resell-calendar.html): $35k-$70k/mo (Estimated, 30d +8.9%, Whop) — Sneaker, GPU, and collectibles restock monitor.
+- [SlidesPilot](https://1dulei.github.io/proofmrr/p/slidespilot.html): $32k-$72k/mo (Estimated, 30d +6.7%, Stripe) — AI presentation generator for business and education.
+- [Interior AI](https://1dulei.github.io/proofmrr/p/interior-ai.html): $35k-$65k/mo (Estimated, 30d -3.2%, Stripe) — AI interior design and virtual real estate staging.
+- [PokéNotify](https://1dulei.github.io/proofmrr/p/whop-pokenotify.html): $28k-$58k/mo (Estimated, 30d +41.3%, Whop) — Trading card restock and price alert monitor.
+- [Simple Analytics](https://1dulei.github.io/proofmrr/p/simple-analytics.html): $32k-$52k/mo (Estimated, 30d +5.2%, Stripe) — European privacy-first web traffic analytics.
+- [SiteGPT](https://1dulei.github.io/proofmrr/p/sitegpt.html): $25k-$50k/mo (Estimated, 30d -2.4%, Stripe) — Custom support chatbot trained on website documentation.
+- [Folo (Follow)](https://1dulei.github.io/proofmrr/p/follow-is.html): $22k-$55k/mo (Estimated, 30d +24.1%, Stripe) — RSS and information feed reader with AI summaries.
+- [TrustMRR](https://1dulei.github.io/proofmrr/p/trustmrr.html): $25k-$48k/mo (Estimated, 30d +42%, Stripe) — Stripe-verified startup revenue directory and marketplace.
+- [BibiGPT](https://1dulei.github.io/proofmrr/p/bibigpt.html): $18k-$42k/mo (Estimated, 30d +11.5%, Stripe) — AI summary tool for YouTube, Bilibili, and podcasts.
+- [Pirsch Analytics](https://1dulei.github.io/proofmrr/p/pirsch-analytics.html): $18k-$32k/mo (Estimated, 30d +7.4%, Stripe) — Cookie-free lightweight web analytics service.
+- [Podwise](https://1dulei.github.io/proofmrr/p/podwise.html): $15k-$35k/mo (Estimated, 30d +13.2%, Stripe) — AI podcast transcript and knowledge extractor.
+- [Bob (翻译与 OCR)](https://1dulei.github.io/proofmrr/p/bob-translate.html): $14k-$32k/mo (Estimated, 30d +4.5%, LemonSqueezy) — macOS native translation and OCR utility.
+- [AudioPen](https://1dulei.github.io/proofmrr/p/audiopen.html): $14k-$26k/mo (Estimated, 30d -1.9%, Stripe) — Voice-to-structured-note transcription utility.
+- [PixPin](https://1dulei.github.io/proofmrr/p/pixpin.html): $12k-$28k/mo (Estimated, 30d +8.6%, Stripe) — Desktop screenshot, OCR, and screen-pinning tool.
+- [ReadPo](https://1dulei.github.io/proofmrr/p/readpo.html): $8k-$22k/mo (Estimated, 30d +16.5%, Stripe) — AI content curation and newsletter drafting tool.
+- [OrderGuard (PO Box & Edit)](https://1dulei.github.io/proofmrr/p/orderguard.html): $0/mo (Verified, 30d +0%, Shopify) — Shopify checkout PO Box validation and self-serve order editing.

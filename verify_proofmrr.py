@@ -15,6 +15,7 @@ JS_FILES = [
     "lib/brag_card.js",
     "app.js",
     "cli_verify.mjs",
+    "scripts/build_pseo.mjs",
 ]
 FORBIDDEN_CODENAMES = [
     "lollipop",
@@ -73,9 +74,9 @@ def test_seed_data_and_confidentiality():
         if pid == "orderguard":
             assert p["mrrPointUsd"] == 0, "OrderGuard must honestly show $0 new launch showcase!"
 
-    # Confidentiality scan across repo
+    # Confidentiality scan across tracked/public repo (excluding local-only distribution/)
     for path in ROOT.rglob("*"):
-        if path.is_file() and ".git" not in path.parts and path.name != "verify_proofmrr.py":
+        if path.is_file() and ".git" not in path.parts and "distribution" not in path.parts and path.name != "verify_proofmrr.py":
             text = path.read_text(encoding="utf-8", errors="ignore").lower()
             for bad in FORBIDDEN_CODENAMES:
                 assert bad not in text, f"Forbidden codename '{bad}' found in {path}"
@@ -183,12 +184,61 @@ def test_anti_ai_copy_and_zero_emoji():
     print("[PASS] 5. Anti-AI copy & zero-emoji audit passed across all UI and data files.")
 
 
+def test_pseo_and_discovery_artifacts():
+    node_script = r"""
+    const fs = require('fs');
+    const vm = require('vm');
+    const ctx = { globalThis: {} };
+    vm.runInNewContext(fs.readFileSync('data/projects.js', 'utf8'), ctx);
+    console.log(JSON.stringify(ctx.globalThis.PROOFMRR_DATA.projects.map(p => p.id)));
+    """
+    ids = json.loads(run_cmd(["node", "-e", node_script]))
+    p_dir = ROOT / "p"
+    assert (p_dir / "index.html").exists(), "Missing p/index.html"
+    assert (ROOT / "sitemap.xml").exists(), "Missing sitemap.xml"
+    assert (ROOT / "robots.txt").exists(), "Missing robots.txt"
+    assert (ROOT / "llms.txt").exists(), "Missing llms.txt"
+    assert (ROOT / "README.md").exists(), "Missing README.md"
+    assert (ROOT / ".nojekyll").exists(), "Missing .nojekyll"
+
+    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+    locs = re.findall(r"<loc>(.*?)</loc>", sitemap)
+    assert len(locs) == len(ids) + 2, f"Expected {len(ids) + 2} <loc> entries in sitemap.xml, got {len(locs)}"
+
+    emoji_re = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+    banned_phrases = [
+        "搞钱", "印钞机", "神作", "绝对标杆", "霸主", "常年霸榜",
+        "现象级", "深受喜爱", "点亮皇冠", "抢早鸟", "防僵尸", "活水",
+        "Zero Fake Screenshots", "Brag Card", "Times-Square",
+    ]
+
+    for pid in ids:
+        fp = p_dir / f"{pid}.html"
+        assert fp.exists(), f"Missing static pSEO profile: p/{pid}.html"
+        txt = fp.read_text(encoding="utf-8")
+        assert f"https://1dulei.github.io/proofmrr/p/{pid}.html" in txt, f"Missing canonical URL in p/{pid}.html"
+        m = emoji_re.search(txt)
+        assert not m, f"Found colored emoji {repr(m.group(0))} in p/{pid}.html"
+        for phrase in banned_phrases:
+            assert phrase not in txt, f"Found banned phrase '{phrase}' in p/{pid}.html"
+
+    for extra in ["p/index.html", "llms.txt", "README.md"]:
+        txt = (ROOT / extra).read_text(encoding="utf-8")
+        m = emoji_re.search(txt)
+        assert not m, f"Found colored emoji {repr(m.group(0))} in {extra}"
+        for phrase in banned_phrases:
+            assert phrase not in txt, f"Found banned phrase '{phrase}' in {extra}"
+
+    print(f"[PASS] 6. pSEO & discovery artifacts verified: {len(ids)} profiles + p/index.html + sitemap.xml ({len(locs)} URLs) + robots.txt + llms.txt + README.md.")
+
+
 def main():
     test_js_syntax()
     test_seed_data_and_confidentiality()
     test_audit_engine_boundaries()
     test_zero_key_storage_security()
     test_anti_ai_copy_and_zero_emoji()
+    test_pseo_and_discovery_artifacts()
     print("\nALL PROOFMRR VERIFICATION CHECKS PASSED!")
 
 

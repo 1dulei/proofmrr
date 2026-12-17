@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://1dulei.github.io/proofmrr/sitemap.xml

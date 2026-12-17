@@ -2112,7 +2112,7 @@
     "openToOffers": false
   },
   {
-    "id": "dodo-translate",
+    "id": "bob-translate",
     "name": "Bob (翻译与 OCR)",
     "taglineEn": "macOS native translation and OCR utility.",
     "taglineZh": "macOS 原生划词翻译与 OCR 工具",
@@ -2217,8 +2217,8 @@
     "openToOffers": false
   },
   {
-    "id": "judge-me-cn",
-    "name": "Loox / AliReviews Peer — Trustoo",
+    "id": "trustoo",
+    "name": "Trustoo",
     "taglineEn": "Shopify product reviews and photo social proof app.",
     "taglineZh": "Shopify 商品评价收集与晒图展示应用",
     "url": "https://trustoo.io",
@@ -2322,7 +2322,7 @@
     "openToOffers": false
   },
   {
-    "id": "gamsgo",
+    "id": "readpo",
     "name": "ReadPo",
     "taglineEn": "AI content curation and newsletter drafting tool.",
     "taglineZh": "面向创作者的 AI 选题聚合与排版工具",
