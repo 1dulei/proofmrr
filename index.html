@@ -16,7 +16,7 @@
       <div class="brand">
         <a href="./" class="brand-mark">ProofMRR</a>
         <span class="brand-sep" aria-hidden="true">/</span>
-        <span class="brand-desc" id="hero-subtitle">独立软件与数字社群营收索引</span>
+        <span class="brand-desc" id="masthead-tag">独立产品营收索引</span>
       </div>
       <div class="masthead-actions">
         <button id="btn-lang" class="btn-text" type="button" aria-label="Switch Language">EN</button>
@@ -32,28 +32,33 @@
   </header>
 
   <main class="container main-wrap">
-    <!-- Single-line Editorial Dateline -->
-    <section class="dateline-bar">
-      <div class="dateline-left" id="dateline-summary">
-        收录 <strong id="stat-total">111</strong> 个项目（出海 <span id="stat-cn">61</span> · 国际 <span id="stat-global">50</span> · 已核验 <span id="stat-verified">1</span>）
-      </div>
-      <div class="dateline-right" id="dateline-security">
-        Stripe / Whop 只读密钥浏览器直连核验 · 不留存任何密钥
+    <!-- Focal Hero Stage: 3-second unmistakable clarity -->
+    <section class="hero-stage">
+      <div class="hero-eyebrow" id="hero-eyebrow">STRIPE &amp; WHOP READ-ONLY REVENUE INDEX</div>
+      <h1 class="hero-title" id="hero-title">看清独立软件与付费社群的真实月营收。</h1>
+      <p class="hero-lead" id="hero-lead">
+        支持通过 Stripe / Whop 只读密钥在浏览器本地核验近 30 日净收入（不留存密钥）；未认领项目按公开定价与流量区间折算，供同业选品与对标。
+      </p>
+      <div class="hero-cta-row">
+        <button id="btn-hero-verify" class="btn-accent btn-lg" type="button">30 秒核验我的项目</button>
+        <button id="btn-hero-sample" class="btn-outline btn-lg" type="button">预览核验凭证样本</button>
+        <span class="hero-counter" id="hero-counter">已收录 111 个项目 · 出海 61 · 国际 50</span>
       </div>
     </section>
 
-    <!-- Native 2-column Hairline Sponsor Strip (zero horizontal scrollbar) -->
-    <section class="sponsor-strip" id="sponsor-strip" aria-label="Sponsors"></section>
+    <!-- 3-Column Focal Spotlights -->
+    <section class="spotlights" id="spotlights" aria-label="Highlights"></section>
 
     <!-- Controls: Underline View Tabs + Compact Filter/Search -->
-    <section class="toolbar">
+    <section class="toolbar" id="ledger-anchor">
       <nav class="tabs" id="market-tabs" role="tablist">
-        <button class="tab active" data-tab="all" type="button">全部</button>
+        <button class="tab active" data-tab="indie_focus" type="button">独立与精锐</button>
         <button class="tab" data-tab="cn_outbound" type="button">出海产品</button>
         <button class="tab" data-tab="global" type="button">国际产品</button>
-        <button class="tab" data-tab="verified" type="button">已核验</button>
         <button class="tab" data-tab="momentum" type="button">高增长</button>
+        <button class="tab" data-tab="verified" type="button">已核验</button>
         <button class="tab" data-tab="offers" type="button">意向转让</button>
+        <button class="tab" data-tab="all" type="button">全部 (含大厂)</button>
       </nav>
       <div class="toolbar-filters">
         <select id="cat-select" class="select-ctrl" aria-label="Category">
@@ -86,14 +91,18 @@
     </section>
 
     <div class="ledger-footnote">
-      <span id="result-count">当前显示 111 项</span>
-      <span id="stale-legend">超过 30 天未更新的数据自动标灰并沉底</span>
+      <span id="result-count">当前显示 92 项</span>
+      <span class="footnote-right">
+        <span id="stale-legend">超过 30 天未更新自动沉底</span>
+        <span aria-hidden="true">·</span>
+        <button class="inline-link" id="btn-footer-correct" type="button">修正公开估算或申请移除</button>
+      </span>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span id="footer-copy">ProofMRR · 公开估算条目均基于公开定价与访问/成员区间折算，项目方可随时接入只读密钥覆盖或申请修正。</span>
+      <span id="footer-copy">ProofMRR · 公开估算条目基于公开定价与访问/成员区间折算，项目方可随时接入只读密钥覆盖或申请移除。</span>
       <div class="footer-links">
         <a href="https://github.com/1dulei/proofmrr" target="_blank" rel="noopener">GitHub</a>
         <a href="mailto:duzi18810007664@gmail.com">Contact</a>
@@ -143,6 +152,9 @@
 
             <div class="guide-note" id="provider-guide"></div>
             <div class="error-box hidden" id="verify-error"></div>
+            <div class="modal-sub-action">
+              <button class="inline-link" id="btn-modal-correct" type="button">不想接入密钥？仅修正公开估算或申请移除</button>
+            </div>
           </div>
 
           <div class="verify-preview">

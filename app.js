@@ -1,4 +1,4 @@
-// ProofMRR — Editorial Financial Ledger Controller
+// ProofMRR v2.1 — Editorial Financial Ledger with 3-Second Focal Hierarchy
 // Zero API key storage: read-only keys remain strictly in-memory during live verification.
 (function () {
   const DATA = window.PROOFMRR_DATA || { projects: [] };
@@ -6,30 +6,37 @@
   const AUDIT = window.PROOFMRR_AUDIT;
   const BRAG = window.PROOFMRR_BRAG;
 
+  const GIANT_THRESHOLD_USD = 1500000;
+
   const state = {
     lang: 'zh',
     theme: 'light',
-    tab: 'all',
+    tab: 'indie_focus',
     cat: 'all',
     search: '',
     sort: 'mrr_desc',
-    lastReceipt: null
+    lastReceipt: null,
+    activeProjectForModal: null
   };
 
   const I18N = {
     zh: {
-      subtitle: '独立软件与数字社群营收索引',
+      mastheadTag: '独立产品营收索引',
       langBtn: 'EN',
       sponsorBtn: '赞助席位',
       verifyBtn: '接入验资',
-      datelineSecurity: 'Stripe / Whop 只读密钥浏览器直连核验 · 不留存任何密钥',
+      heroTitle: '看清独立软件与付费社群的真实月营收。',
+      heroLead: '支持通过 Stripe / Whop 只读密钥在浏览器本地核验近 30 日净收入（不留存密钥）；未认领项目按公开定价与流量区间折算，供同业选品与对标。',
+      heroVerifyBtn: '30 秒核验我的项目',
+      heroSampleBtn: '预览核验凭证样本',
       tabs: {
-        all: '全部',
+        indie_focus: '独立与精锐',
         cn_outbound: '出海产品',
         global: '国际产品',
-        verified: '已核验',
         momentum: '高增长',
-        offers: '意向转让'
+        verified: '已核验',
+        offers: '意向转让',
+        all: '全部 (含大厂)'
       },
       cats: {
         all: '全部类别',
@@ -50,32 +57,36 @@
         colMomentum: '30日变化',
         colStatus: '状态'
       },
+      mrrUnit: '/月',
       searchPlaceholder: '筛选名称、类别或收款栈...',
       resultCount: (n) => `当前显示 ${n} 项`,
-      staleLegend: '超过 30 天未更新的数据自动标灰并沉底',
-      footerCopy: 'ProofMRR · 公开估算条目均基于公开定价与访问/成员区间折算，项目方可随时接入只读密钥覆盖或申请修正。',
-      verifiedStamp: '已核验',
+      staleLegend: '超过 30 天未更新自动沉底',
+      footerCorrect: '修正公开估算或申请移除',
+      footerCopy: 'ProofMRR · 公开估算条目基于公开定价与访问/成员区间折算，项目方可随时接入只读密钥覆盖或申请移除。',
+      verifiedStamp: '已核验 · 凭证',
       estStamp: '预估',
       staleTag: '过期',
       offerTag: '可转让',
-      claimAction: '认领',
-      certAction: '凭证',
-      correctAction: '修正',
+      claimAction: '认领 →',
       emptyList: '没有找到匹配的项目，请调整筛选条件。'
     },
     en: {
-      subtitle: 'Revenue index for independent software & communities',
+      mastheadTag: 'Independent Revenue Index',
       langBtn: '中文',
       sponsorBtn: 'Sponsor',
-      verifyBtn: 'Verify revenue',
-      datelineSecurity: 'In-browser read-only Stripe / Whop verification · Zero key storage',
+      verifyBtn: 'Verify',
+      heroTitle: 'See what independent software and communities actually make.',
+      heroLead: 'Verify 30-day net revenue locally in your browser via read-only Stripe or Whop keys (zero key storage). Unclaimed entries display transparent public range estimates.',
+      heroVerifyBtn: 'Verify my revenue (30s)',
+      heroSampleBtn: 'Preview sample certificate',
       tabs: {
-        all: 'All',
+        indie_focus: 'Indie & Mid-Size',
         cn_outbound: 'Outbound',
         global: 'Global',
-        verified: 'Verified',
         momentum: 'Fastest Growing',
-        offers: 'For Sale'
+        verified: 'Verified',
+        offers: 'For Sale',
+        all: 'All (incl. Giants)'
       },
       cats: {
         all: 'All categories',
@@ -96,17 +107,17 @@
         colMomentum: '30d Change',
         colStatus: 'Status'
       },
+      mrrUnit: '/mo',
       searchPlaceholder: 'Filter by name, category, or stack...',
       resultCount: (n) => `Showing ${n} entries`,
-      staleLegend: 'Entries unsynced for >30 days are dimmed and demoted',
-      footerCopy: 'ProofMRR · Estimates are derived from public pricing and traffic/member bands. Founders may verify via read-only API or request corrections anytime.',
-      verifiedStamp: 'VERIFIED',
+      staleLegend: 'Entries unsynced >30d are demoted',
+      footerCorrect: 'Correct estimate or opt out',
+      footerCopy: 'ProofMRR · Estimates are derived from public pricing and traffic/member bands. Founders may verify via read-only API or opt out anytime.',
+      verifiedStamp: 'VERIFIED · PROOF',
       estStamp: 'EST.',
       staleTag: 'STALE',
       offerTag: 'FOR SALE',
-      claimAction: 'Claim',
-      certAction: 'Proof',
-      correctAction: 'Edit',
+      claimAction: 'Claim →',
       emptyList: 'No matching entries found.'
     }
   };
@@ -126,11 +137,10 @@
       .replace(/"/g, '&quot;');
   }
 
-  function renderSponsors() {
+  function buildInFeedSponsorHtml() {
     const sc = MON.sponsorConfig || { inlineSlots: [] };
     const isZh = state.lang === 'zh';
-    const el = document.getElementById('sponsor-strip');
-    el.innerHTML = (sc.inlineSlots || []).map((slot) => {
+    const items = (sc.inlineSlots || []).map((slot) => {
       const tag = isZh ? slot.labelZh : slot.labelEn;
       const title = isZh && slot.nameZh ? slot.nameZh : slot.name;
       const desc = isZh ? slot.descZh : slot.descEn;
@@ -156,31 +166,98 @@
         </div>
       `;
     }).join('');
+    return `<div class="infeed-sponsor" aria-label="Sponsors">${items}</div>`;
+  }
 
-    el.querySelectorAll('[data-open-sponsor="true"]').forEach((btn) => {
-      btn.addEventListener('click', openSponsorModal);
+  function renderSpotlights() {
+    const isZh = state.lang === 'zh';
+    const all = DATA.projects || [];
+    const byId = (id) => all.find((x) => x.id === id);
+
+    const p1 = byId('immersive-translate') || all[0];
+    const p2 = byId('whop-content-rewards') || all[1];
+    const p3 = byId('photo-ai') || all[2];
+
+    const cards = [
+      {
+        targetTab: 'cn_outbound',
+        targetCat: 'all',
+        kicker: isZh ? '出海独立代表 · 61 项' : 'OUTBOUND BENCHMARK · 61',
+        name: p1.name,
+        mom: `+${Number(p1.momentum30dPct).toFixed(1)}%`,
+        mrr: `${fmtCompactUsd(p1.mrrLowUsd)}–${fmtCompactUsd(p1.mrrHighUsd)}`,
+        foot: isZh ? '点击查看全部出海产品 →' : 'Filter all Outbound products →'
+      },
+      {
+        targetTab: 'momentum',
+        targetCat: 'all',
+        kicker: isZh ? '30日高增长代表 · 增速榜' : 'FASTEST 30D GROWTH',
+        name: p2.name,
+        mom: `+${Number(p2.momentum30dPct).toFixed(1)}%`,
+        mrr: `${fmtCompactUsd(p2.mrrLowUsd)}–${fmtCompactUsd(p2.mrrHighUsd)}`,
+        foot: isZh ? '点击查看全部高增长项目 →' : 'Filter fastest growing →'
+      },
+      {
+        targetTab: 'indie_focus',
+        targetCat: 'indie_saas',
+        kicker: isZh ? '一人公司代表 · 独立软件' : 'SOLO MAKER BENCHMARK',
+        name: p3.name,
+        mom: `+${Number(p3.momentum30dPct).toFixed(1)}%`,
+        mrr: `${fmtCompactUsd(p3.mrrLowUsd)}–${fmtCompactUsd(p3.mrrHighUsd)}`,
+        foot: isZh ? '点击查看独立软件赛道 →' : 'Filter Indie SaaS →'
+      }
+    ];
+
+    const el = document.getElementById('spotlights');
+    el.innerHTML = cards.map((c, i) => `
+      <button class="spotlight-card" data-spot-idx="${i}" type="button">
+        <span class="spot-kicker">${escapeHtml(c.kicker)}</span>
+        <div class="spot-head">
+          <span class="spot-name">${escapeHtml(c.name)}</span>
+          <span class="spot-mom">${escapeHtml(c.mom)}</span>
+        </div>
+        <div class="spot-mrr">${escapeHtml(c.mrr)}<span>${isZh ? '/月 (预估)' : '/mo (est.)'}</span></div>
+        <span class="spot-foot">${escapeHtml(c.foot)}</span>
+      </button>
+    `).join('');
+
+    el.querySelectorAll('.spotlight-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const c = cards[Number(btn.getAttribute('data-spot-idx'))];
+        state.tab = c.targetTab;
+        state.cat = c.targetCat;
+        document.querySelectorAll('#market-tabs .tab').forEach((x) => {
+          x.classList.toggle('active', x.getAttribute('data-tab') === state.tab);
+        });
+        document.getElementById('cat-select').value = state.cat;
+        renderBoard();
+        document.getElementById('ledger-anchor').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
   }
 
   function applyI18n() {
     const t = I18N[state.lang];
     document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
-    document.getElementById('hero-subtitle').textContent = t.subtitle;
+    document.getElementById('masthead-tag').textContent = t.mastheadTag;
     document.getElementById('btn-lang').textContent = t.langBtn;
     document.getElementById('btn-book-sponsor').textContent = t.sponsorBtn;
     document.getElementById('btn-open-verify').textContent = t.verifyBtn;
-    document.getElementById('dateline-security').textContent = t.datelineSecurity;
+    document.getElementById('hero-title').textContent = t.heroTitle;
+    document.getElementById('hero-lead').textContent = t.heroLead;
+    document.getElementById('btn-hero-verify').textContent = t.heroVerifyBtn;
+    document.getElementById('btn-hero-sample').textContent = t.heroSampleBtn;
     document.getElementById('search-input').placeholder = t.searchPlaceholder;
     document.getElementById('stale-legend').textContent = t.staleLegend;
+    document.getElementById('btn-footer-correct').textContent = t.footerCorrect;
     document.getElementById('footer-copy').textContent = t.footerCopy;
 
     const all = DATA.projects || [];
     const globalCount = all.filter((p) => p.market === 'global').length;
     const cnCount = all.filter((p) => p.market === 'cn_outbound').length;
-    const verCount = all.filter((p) => p.verificationStatus === 'verified').length;
-    document.getElementById('dateline-summary').innerHTML = state.lang === 'zh'
-      ? `收录 <strong>${all.length}</strong> 个项目（出海 ${cnCount} · 国际 ${globalCount} · 已核验 ${verCount}）`
-      : `<strong>${all.length}</strong> indexed products (${cnCount} Outbound · ${globalCount} Global · ${verCount} Verified)`;
+    document.getElementById('hero-counter').textContent = state.lang === 'zh'
+      ? `已收录 ${all.length} 个项目 · 出海 ${cnCount} · 国际 ${globalCount}`
+      : `${all.length} indexed · ${cnCount} Outbound · ${globalCount} Global`;
 
     document.querySelectorAll('#market-tabs .tab').forEach((btn) => {
       const k = btn.getAttribute('data-tab');
@@ -209,6 +286,7 @@
     const nowMs = Date.now();
 
     let list = all.filter((p) => {
+      if (state.tab === 'indie_focus' && Number(p.mrrPointUsd || 0) > GIANT_THRESHOLD_USD) return false;
       if (state.tab === 'global' && p.market !== 'global') return false;
       if (state.tab === 'cn_outbound' && p.market !== 'cn_outbound') return false;
       if (state.tab === 'verified' && p.verificationStatus !== 'verified') return false;
@@ -253,7 +331,8 @@
       return;
     }
 
-    container.innerHTML = list.map((p, idx) => {
+    const rows = [];
+    list.forEach((p, idx) => {
       const rank = idx + 1;
       const stale = AUDIT.isProjectStale(p.lastSyncedAt, nowMs);
       const isVer = p.verificationStatus === 'verified';
@@ -262,7 +341,7 @@
       const catLabel = t.cats[p.category] || p.category;
       const regionTag = p.market === 'cn_outbound' ? 'CN' : 'GLB';
 
-      const mrrDisplay = isVer
+      const mrrRange = isVer
         ? `${fmtCompactUsd(p.mrrPointUsd)}`
         : `${fmtCompactUsd(p.mrrLowUsd)}–${fmtCompactUsd(p.mrrHighUsd)}`;
 
@@ -270,11 +349,12 @@
       const momClass = mom > 0 ? 'mom-pos' : (mom < 0 ? 'mom-neg' : 'mom-flat');
       const momText = (mom > 0 ? '+' : '') + mom.toFixed(1) + '%';
 
-      const statusHtml = isVer
-        ? `<span class="status-stamp verified" title="${escapeHtml(basis)}">${escapeHtml(t.verifiedStamp)}</span>`
-        : `<span class="status-stamp est" title="${escapeHtml(basis)}">${escapeHtml(t.estStamp)}</span>`;
+      const statusCol = isVer
+        ? `<button class="status-stamp verified" data-claim-id="${escapeHtml(p.id)}" type="button" title="${escapeHtml(basis)}">${escapeHtml(t.verifiedStamp)}</button>`
+        : `<span class="status-stamp est" title="${escapeHtml(basis)}">${escapeHtml(t.estStamp)}</span>
+           <button class="row-claim" data-claim-id="${escapeHtml(p.id)}" type="button">${escapeHtml(t.claimAction)}</button>`;
 
-      return `
+      rows.push(`
         <div class="ledger-row ${stale ? 'is-stale' : ''}" data-id="${escapeHtml(p.id)}">
           <div class="col-rank ${rank <= 3 ? 'top3' : ''}">${String(rank).padStart(2, '0')}</div>
           <div class="col-name">
@@ -287,29 +367,29 @@
             <p class="row-desc">${escapeHtml(desc)}</p>
           </div>
           <div class="col-cat">${escapeHtml(catLabel)}</div>
-          <div class="col-mrr">${escapeHtml(mrrDisplay)}</div>
+          <div class="col-mrr">${escapeHtml(mrrRange)}<span class="mrr-unit">${escapeHtml(t.mrrUnit)}</span></div>
           <div class="col-mom ${momClass}">${escapeHtml(momText)}</div>
-          <div class="col-status">
-            ${statusHtml}
-            <button class="row-action" data-claim-id="${escapeHtml(p.id)}" type="button">${escapeHtml(isVer ? t.certAction : t.claimAction)}</button>
-            ${!isVer ? `<button class="row-action" data-correct-id="${escapeHtml(p.id)}" type="button">${escapeHtml(t.correctAction)}</button>` : ''}
-          </div>
+          <div class="col-status">${statusCol}</div>
         </div>
-      `;
-    }).join('');
+      `);
+
+      // Insert native hairline sponsor strip cleanly after Row 5 (or after last row if fewer than 5)
+      if (idx === 4 || (list.length < 5 && idx === list.length - 1)) {
+        rows.push(buildInFeedSponsorHtml());
+      }
+    });
+
+    container.innerHTML = rows.join('');
 
     container.querySelectorAll('[data-claim-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const proj = (DATA.projects || []).find((x) => x.id === btn.getAttribute('data-claim-id'));
-        openVerifyModal(proj);
+        openVerifyModal(proj, false);
       });
     });
 
-    container.querySelectorAll('[data-correct-id]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const proj = (DATA.projects || []).find((x) => x.id === btn.getAttribute('data-correct-id'));
-        openCorrectModal(proj);
-      });
+    container.querySelectorAll('[data-open-sponsor="true"]').forEach((btn) => {
+      btn.addEventListener('click', openSponsorModal);
     });
   }
 
@@ -332,7 +412,8 @@
     }
   }
 
-  function openVerifyModal(project) {
+  function openVerifyModal(project, autoRunSample) {
+    state.activeProjectForModal = project || null;
     const isZh = state.lang === 'zh';
     document.getElementById('verify-modal-title').textContent = isZh ? '营收只读核验' : 'Read-Only Revenue Verification';
     document.getElementById('verify-modal').classList.remove('hidden');
@@ -368,6 +449,9 @@
       }
     }
     updateProviderGuide();
+    if (autoRunSample) {
+      runVerification(true);
+    }
   }
 
   function showVerificationSuccess(receipt) {
@@ -425,7 +509,7 @@
     const body = encodeURIComponent('Product Name:\nWebsite URL:\nOne-line factual description:\n');
 
     document.getElementById('sponsor-modal-body').innerHTML = isZh ? `
-      <p style="margin-top:0;color:var(--ink-secondary)">主表顶部双列常驻展示，覆盖中英双语视图。</p>
+      <p style="margin-top:0;color:var(--ink-secondary)">嵌入主表第 5 行下方黄金展示带，覆盖中英双语视图。</p>
       <div class="guide-note" style="margin-bottom:14px">
         <div>费用：<strong>$${sc.monthlyPriceUsd || 99} / 月</strong>（当前剩余 ${sc.remainingSlots || 17}/${sc.totalSlots || 20} 席）</div>
         <div>结算：PayPal（<code>${escapeHtml(b.paypalEmail)}</code>），确认后 2 小时内上线。</div>
@@ -435,7 +519,7 @@
         <a class="btn-outline" href="https://github.com/${escapeHtml(b.repoSlug)}/issues/new?title=${subject}" target="_blank" rel="noopener">GitHub 登记</a>
       </div>
     ` : `
-      <p style="margin-top:0;color:var(--ink-secondary)">Pinned directly above the ledger across both English and Chinese views.</p>
+      <p style="margin-top:0;color:var(--ink-secondary)">Native in-feed placement directly below Row 5 across both English and Chinese views.</p>
       <div class="guide-note" style="margin-bottom:14px">
         <div>Rate: <strong>$${sc.monthlyPriceUsd || 99}/month</strong> (${sc.remainingSlots || 17}/${sc.totalSlots || 20} slots available)</div>
         <div>Billing: Direct PayPal (<code>${escapeHtml(b.paypalEmail)}</code>), live within 2 hours.</div>
@@ -449,25 +533,30 @@
   }
 
   function openCorrectModal(project) {
-    if (!project) return;
     const isZh = state.lang === 'zh';
     const b = MON.brand || {};
-    const subj = encodeURIComponent(`[ProofMRR Edit/Opt-Out] ${project.name} (${project.id})`);
-    const body = encodeURIComponent(`Project: ${project.name}\nAction: (Update Estimate / Remove Listing)\nNotes:\n`);
+    const targetName = project ? project.name : (isZh ? '指定项目' : 'Listing');
+    const subj = encodeURIComponent(`[ProofMRR Edit/Opt-Out] ${targetName}`);
+    const body = encodeURIComponent(`Project Name: ${project ? project.name : ''}\nAction: (Update Estimate / Remove Listing)\nPublic Reference or Notes:\n`);
+
     document.getElementById('correct-modal-title').textContent = isZh
-      ? `修正或移除：${project.name}`
-      : `Edit or remove: ${project.name}`;
+      ? `修正公开估算或申请移除`
+      : `Edit Estimate or Opt Out`;
+
+    const basisHtml = project
+      ? `<div class="guide-note" style="margin-bottom:14px">${escapeHtml(isZh ? project.estBasisZh : project.estBasisEn)}</div>`
+      : '';
 
     document.getElementById('correct-modal-body').innerHTML = isZh ? `
-      <p style="margin-top:0;color:var(--ink-secondary)">当前估算依据：</p>
-      <div class="guide-note" style="margin-bottom:14px">${escapeHtml(project.estBasisZh)}</div>
+      <p style="margin-top:0;color:var(--ink-secondary)">项目方可通过只读 API 实时覆盖公开预估，或发送邮件申请修正数值 / 移除收录条目。</p>
+      ${basisHtml}
       <div class="btn-row">
         <button class="btn-accent" id="btn-jump-verify" type="button">用只读 API 核验覆盖</button>
         <a class="btn-outline" href="mailto:${escapeHtml(b.contactEmail)}?subject=${subj}&body=${body}">邮件申请修正或移除</a>
       </div>
     ` : `
-      <p style="margin-top:0;color:var(--ink-secondary)">Current estimation basis:</p>
-      <div class="guide-note" style="margin-bottom:14px">${escapeHtml(project.estBasisEn)}</div>
+      <p style="margin-top:0;color:var(--ink-secondary)">Founders can override estimates via read-only API anytime, or request an estimate correction / removal via email.</p>
+      ${basisHtml}
       <div class="btn-row">
         <button class="btn-accent" id="btn-jump-verify" type="button">Verify via Read-Only API</button>
         <a class="btn-outline" href="mailto:${escapeHtml(b.contactEmail)}?subject=${subj}&body=${body}">Email Correction / Removal</a>
@@ -477,7 +566,7 @@
     document.getElementById('correct-modal').classList.remove('hidden');
     document.getElementById('btn-jump-verify').addEventListener('click', () => {
       document.getElementById('correct-modal').classList.add('hidden');
-      openVerifyModal(project);
+      openVerifyModal(project, false);
     });
   }
 
@@ -485,7 +574,7 @@
     document.getElementById('btn-lang').addEventListener('click', () => {
       state.lang = state.lang === 'zh' ? 'en' : 'zh';
       applyI18n();
-      renderSponsors();
+      renderSpotlights();
       renderBoard();
       if (state.lastReceipt) {
         BRAG.renderBragCard(document.getElementById('brag-canvas'), state.lastReceipt, state.lang, state.theme);
@@ -501,7 +590,15 @@
     });
 
     document.getElementById('btn-book-sponsor').addEventListener('click', openSponsorModal);
-    document.getElementById('btn-open-verify').addEventListener('click', () => openVerifyModal(null));
+    document.getElementById('btn-open-verify').addEventListener('click', () => openVerifyModal(null, false));
+    document.getElementById('btn-hero-verify').addEventListener('click', () => openVerifyModal(null, false));
+    document.getElementById('btn-hero-sample').addEventListener('click', () => openVerifyModal(null, true));
+    document.getElementById('btn-footer-correct').addEventListener('click', () => openCorrectModal(null));
+    document.getElementById('btn-modal-correct').addEventListener('click', () => {
+      document.getElementById('verify-modal').classList.add('hidden');
+      openCorrectModal(state.activeProjectForModal);
+    });
+
     document.getElementById('v-provider').addEventListener('change', updateProviderGuide);
     document.getElementById('btn-run-verify').addEventListener('click', () => runVerification(false));
     document.getElementById('btn-run-sandbox').addEventListener('click', () => runVerification(true));
@@ -609,7 +706,7 @@
   }
 
   applyI18n();
-  renderSponsors();
+  renderSpotlights();
   renderBoard();
   bindEvents();
 })();
